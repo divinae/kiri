@@ -340,6 +340,14 @@ class Overview {
             this.world.do(clientManager => clientManager.toggleFloatingClient(kwinClient));
             return true;
         }
+        case "tab": {
+            const kwinClient = this.clientManager.findClientById(event.w);
+            if (kwinClient === undefined) {
+                return false;
+            }
+            this.world.doIfTiled(kwinClient, (clientManager, desktopManager, window, column) => column.toggleTabbed());
+            return true;
+        }
         case "rmdesk": {
             const kwinDesktop = Workspace.desktops.find(d => d.id === event.d);
             if (kwinDesktop === undefined) {

@@ -1528,6 +1528,7 @@ FocusScope {
             // the buttons on the window under the pointer, once the overview is fully open and nothing is held
             HoverHandler {
                 id: tileHover
+                enabled: root.effect.closeButton || root.effect.floatButton || root.effect.stackButton
                 blocking: true
             }
             readonly property bool controls: tileHover.hovered && root.pc > 0.99 && !root.effect.closing && root.dragWid === ""
@@ -1552,6 +1553,22 @@ FocusScope {
                     lit: tile.floating
                     onClicked: root.effect.toggleFloating(tile.wid)
                 }
+            }
+            // its column, for the stack button: null when that is off or the window floats
+            readonly property var column: {
+                const d = root.effect.stackButton && !floating ? root.lay.desktops[tile.di] : undefined;
+                return d === undefined ? null : (d.cols[tile.col] || null);
+            }
+            readonly property bool tabbed: column !== null && column.tab
+            TileButton {
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.margins: Kirigami.Units.smallSpacing
+                visible: tile.controls && tile.column !== null && tile.column.wins.length > 1
+                z: 1
+                icon: tile.tabbed ? "view-split-top-bottom" : "tab-duplicate"
+                lit: tile.tabbed
+                onClicked: root.effect.toggleTabbed(tile.wid)
             }
             // only takes the grab so that a drag is not also a click; the drag itself follows KWin's pointer
             DragHandler {

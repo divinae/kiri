@@ -290,6 +290,11 @@ const configDef = [
         default: false,
     },
     {
+        name: "overviewStackButton",
+        type: "Bool",
+        default: false,
+    },
+    {
         name: "dndEdgeViewScrollTriggerWidth",
         type: "Double",
         default: 30,

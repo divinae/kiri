@@ -973,6 +973,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr ""
 
 #: package/contents/ui/config.ui
+msgid "A button in the top left corner of the window under the pointer in the overview when its column has several windows: it shows them as tabs, one at a time, or one under another again (Column: toggle tabbed)"
+msgstr ""
+
+#: package/contents/ui/config.ui
 msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
 msgstr ""
 
@@ -2598,6 +2602,10 @@ msgstr ""
 
 #: package/contents/ui/config.ui
 msgid "Squeeze right column onto screen"
+msgstr ""
+
+#: package/contents/ui/config.ui
+msgid "Stack/unstack button on columns with several windows"
 msgstr ""
 
 #: package/contents/ui/config.ui

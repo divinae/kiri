@@ -865,3 +865,23 @@ tests.register("Overview: the float button makes a window float and tiles it aga
     Assert.equal(layout.desktops[0].cols.length, 2);
     Assert.tiledClient(getClientManager(world), b);
 });
+
+tests.register("Overview: the stack button shows a column's windows as tabs and one under another again", 1, () => {
+    const config = getDefaultConfig();
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    const [a, b] = workspaceMock.createClientsWithWidths(200, 200);
+    qtMock.fireShortcut("overview");
+    overviewPoll(world, [{ t: "drop", w: String(b.internalId), d: workspaceMock.desktops[0].id, c: 0, i: 1 }]);
+    let layout = overviewLastLayout();
+    Assert.equal(layout.desktops[0].cols.length, 1);
+    Assert.equal(layout.desktops[0].cols[0].tab, false);
+
+    overviewPoll(world, [{ t: "tab", w: String(a.internalId) }]);
+    layout = overviewLastLayout();
+    Assert.equal(layout.desktops[0].cols[0].tab, true);
+    overviewPoll(world, [{ t: "tab", w: String(b.internalId) }]);
+    layout = overviewLastLayout();
+    Assert.equal(layout.desktops[0].cols[0].tab, false);
+});

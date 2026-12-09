@@ -79,7 +79,7 @@ EFFECT_ONLY = {
     "gestureOverview", "gestureBinds", "gestureDiscreteThreshold", "hotCorner", "hotCornerTopLeft", "hotCornerTopRight", "hotCornerBottomLeft", "hotCornerBottomRight",
     "overviewZoom", "overviewBackdropColor", "overviewBackdropBlur", "overviewBackdropBlurRadius",
     "overviewShadowEnabled", "overviewShadowSoftness", "overviewShadowSpread", "overviewShadowOffsetX", "overviewShadowOffsetY", "overviewShadowColor",
-    "overviewDropNewDesktop", "overviewRenameDesktops", "overviewRemoveDesktops", "overviewCloseButton", "overviewFloatButton",
+    "overviewDropNewDesktop", "overviewRenameDesktops", "overviewRemoveDesktops", "overviewCloseButton", "overviewFloatButton", "overviewStackButton",
 }
 # a dynamic property on the widgets (and labels) of such a row
 EFFECT_ONLY_MARK = '<property name="kiriEffectOnly" stdset="0"><bool>true</bool></property>'
@@ -234,6 +234,7 @@ FIELDS = [
     F("overviewRemoveDesktops", "Gestures & Overview", "Overview", "", "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end", label_text="Hover the name of an empty desktop to remove it"),
     F("overviewCloseButton", "Gestures & Overview", "Overview", "", "A close button in the top right corner of the window under the pointer in the overview", label_text="Close button on hovered windows"),
     F("overviewFloatButton", "Gestures & Overview", "Overview", "", "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats", label_text="Float/tile button on hovered windows"),
+    F("overviewStackButton", "Gestures & Overview", "Overview", "", "A button in the top left corner of the window under the pointer in the overview when its column has several windows: it shows them as tabs, one at a time, or one under another again (Column: toggle tabbed)", label_text="Stack/unstack button on columns with several windows"),
     F("overviewShadowEnabled", "Gestures & Overview", "Desktop shadow", "", "A shadow under every desktop in the overview (niri's workspace-shadow)", label_text="Draw desktop shadows in the overview"),
     F("overviewShadowSoftness", "Gestures & Overview", "Desktop shadow", "Softness", "Blur radius of the shadow", suffix="px", hi=1024),
     F("overviewShadowSpread", "Gestures & Overview", "Desktop shadow", "Spread", "How far the shadow grows past the desktop", suffix="px", lo=-1024, hi=1024),

@@ -988,6 +988,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, Transparenz erlaubt"
 
 #: package/contents/ui/config.ui
+msgid "A button in the top left corner of the window under the pointer in the overview when its column has several windows: it shows them as tabs, one at a time, or one under another again (Column: toggle tabbed)"
+msgstr "Ein Knopf in der oberen linken Ecke des Fensters unter dem Zeiger in der Übersicht, wenn seine Spalte mehrere Fenster hat: Er zeigt sie als Tabs, eines nach dem anderen, oder wieder untereinander (Spalte: Tabs umschalten)"
+
+#: package/contents/ui/config.ui
 msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
 msgstr "Ein Knopf auf dem Fenster unter dem Zeiger in der Übersicht, der es schweben lässt oder wieder kachelt (Fenster: Schweben umschalten); er leuchtet, solange das Fenster schwebt"
 
@@ -2614,6 +2618,10 @@ msgstr "Rechte Spalte holen"
 #: package/contents/ui/config.ui
 msgid "Squeeze right column onto screen"
 msgstr "Rechte Spalte auf den Bildschirm holen"
+
+#: package/contents/ui/config.ui
+msgid "Stack/unstack button on columns with several windows"
+msgstr "Knopf zum Stapeln/Entstapeln auf Spalten mit mehreren Fenstern"
 
 #: package/contents/ui/config.ui
 msgid "Stacking order"

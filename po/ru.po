@@ -989,6 +989,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, допускается прозрачность"
 
 #: package/contents/ui/config.ui
+msgid "A button in the top left corner of the window under the pointer in the overview when its column has several windows: it shows them as tabs, one at a time, or one under another again (Column: toggle tabbed)"
+msgstr "Кнопка в левом верхнем углу окна под указателем в обзоре, когда в его столбце несколько окон: показывает их вкладками, по одному, или снова друг под другом (Столбец: переключить вкладки)"
+
+#: package/contents/ui/config.ui
 msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
 msgstr "Кнопка на окне под указателем в обзоре, которая делает его плавающим или снова размещает мозаикой (Окно: переключить плавающий режим); она подсвечена, пока окно плавающее"
 
@@ -2615,6 +2619,10 @@ msgstr "Правый столбец на экран"
 #: package/contents/ui/config.ui
 msgid "Squeeze right column onto screen"
 msgstr "Уместить правый столбец на экране"
+
+#: package/contents/ui/config.ui
+msgid "Stack/unstack button on columns with several windows"
+msgstr "Кнопка «стопкой/друг под другом» на столбцах с несколькими окнами"
 
 #: package/contents/ui/config.ui
 msgid "Stacking order"
