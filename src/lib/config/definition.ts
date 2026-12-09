@@ -275,6 +275,11 @@ const configDef = [
         default: false,
     },
     {
+        name: "overviewRemoveDesktops",
+        type: "Bool",
+        default: false,
+    },
+    {
         name: "dndEdgeViewScrollTriggerWidth",
         type: "Double",
         default: 30,

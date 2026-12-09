@@ -1645,6 +1645,10 @@ msgid "Hotkey overlay"
 msgstr "Список горячих клавиш"
 
 #: package/contents/ui/config.ui
+msgid "Hover the name of an empty desktop to remove it"
+msgstr "Наведите указатель на имя пустого рабочего стола, чтобы удалить его"
+
+#: package/contents/ui/config.ui
 msgid "How a closing window disappears"
 msgstr "Как исчезает закрываемое окно"
 
@@ -2515,6 +2519,10 @@ msgstr "Показывать индикатор вкладок рядом со �
 #: package/contents/ui/config.ui
 msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
 msgstr "Показывает в обзоре имя каждого рабочего стола над ним. Дважды щёлкните по имени, чтобы изменить его: Enter сохраняет, Escape отменяет, пустое имя возвращает рабочему столу его номер. Рабочий стол со своим именем остаётся, даже когда он пуст, как именованные рабочие области niri"
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end"
+msgstr "Показывает в обзоре имя каждого рабочего стола над ним; при наведении указателя на имя рабочего стола без окон появляется кнопка, которая удаляет его. Не предлагается для пустого рабочего стола, который динамические рабочие столы держат в конце"
 
 #: package/contents/ui/config.ui
 msgid "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens"

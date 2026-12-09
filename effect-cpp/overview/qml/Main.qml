@@ -1795,15 +1795,18 @@ FocusScope {
         }
     }
 
-    // overviewRenameDesktops: each desktop's name in the gap above its top-left corner; a double click edits it
+    // overviewRenameDesktops: each desktop's name in the gap above its top-left corner; a double click edits it.
+    // overviewRemoveDesktops: hovering the name of a desktop without windows shows a button that removes it
     Repeater {
-        model: root.mine && root.effect.renameDesktops ? desktopModel : null
+        model: root.mine && (root.effect.renameDesktops || root.effect.removeDesktops) ? desktopModel : null
         delegate: Rectangle {
             id: pill
             required property var desktop
             required property int index
             property bool editing: false
             readonly property bool current: index === Math.round(root.wsIndex)
+            readonly property bool removable: root.effect.removeDesktops && root.lay.desktops[index] !== undefined
+                && root.lay.desktops[index].rm === true && !editing && root.query === "" && root.dragWid === ""
             function startEditing() {
                 nameInput.text = desktop.name;
                 editing = true;
@@ -1827,7 +1830,7 @@ FocusScope {
             }
             x: root.x0
             y: root.wsY(index) - root.gap / 2 - height / 2
-            width: (editing ? Math.max(nameInput.implicitWidth, 6 * Kirigami.Units.gridUnit) : nameText.implicitWidth) + 2 * Kirigami.Units.largeSpacing
+            width: nameRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
             height: nameText.implicitHeight + 2 * Kirigami.Units.smallSpacing
             radius: height / 2
             color: Qt.rgba(0, 0, 0, current || editing ? 0.6 : 0.4)
@@ -1836,27 +1839,40 @@ FocusScope {
             opacity: root.pc
             visible: opacity > 0 && y + height > 0 && y < root.height
             z: 60
-            Text {
-                id: nameText
-                anchors.centerIn: parent
-                visible: !pill.editing
-                text: pill.desktop ? pill.desktop.name : ""
-                font: Kirigami.Theme.defaultFont
-                color: "white"
-                opacity: pill.current ? 1 : 0.75
+            HoverHandler {
+                id: pillHover
             }
-            TextInput {
-                id: nameInput
+            Row {
+                id: nameRow
                 anchors.centerIn: parent
-                visible: pill.editing
-                font: nameText.font
-                color: "white"
-                selectByMouse: true
-                selectionColor: root.ringColor
-                onAccepted: pill.finishEditing(true)
-                onActiveFocusChanged: {
-                    if (!activeFocus) {
-                        pill.finishEditing(true);
+                spacing: Kirigami.Units.smallSpacing
+                Text {
+                    id: nameText
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: !pill.editing
+                    text: pill.desktop ? pill.desktop.name : ""
+                    font: Kirigami.Theme.defaultFont
+                    color: "white"
+                    opacity: pill.current ? 1 : 0.75
+                }
+                TextInput {
+                    id: nameInput
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.max(implicitWidth, 6 * Kirigami.Units.gridUnit)
+                    visible: pill.editing
+                    font: nameText.font
+                    color: "white"
+                    selectByMouse: true
+                    selectionColor: root.ringColor
+                    onAccepted: pill.finishEditing(true)
+                    onActiveFocusChanged: {
+                        if (!activeFocus) {
+                            pill.finishEditing(true);
+                        }
+                    }
+                    Keys.onEscapePressed: event => {
+                        pill.finishEditing(false);
+                        event.accepted = true;
                     }
                     // what the text field leaves (Enter after accepted, arrows at the ends) must not reach the overview
                     Keys.priority: Keys.AfterItem
@@ -1866,15 +1882,38 @@ FocusScope {
                         }
                     }
                 }
-                Keys.onEscapePressed: event => {
-                    pill.finishEditing(false);
-                    event.accepted = true;
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: pill.removable && pillHover.hovered
+                    width: nameText.implicitHeight
+                    height: width
+                    radius: width / 2
+                    color: removeHover.hovered ? "#da4453" : Qt.rgba(1, 1, 1, 0.2)
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: parent.width * 0.6
+                        height: width
+                        source: "window-close"
+                        color: "white"
+                        isMask: true
+                    }
+                    HoverHandler {
+                        id: removeHover
+                    }
+                    TapHandler {
+                        gesturePolicy: TapHandler.WithinBounds
+                        onTapped: root.effect.removeDesktop(pill.desktop.id)
+                    }
                 }
             }
             // takes the clicks, so that a click on the name does nothing else
             TapHandler {
                 gesturePolicy: TapHandler.WithinBounds
-                onDoubleTapped: pill.startEditing()
+                onDoubleTapped: {
+                    if (root.effect.renameDesktops) {
+                        pill.startEditing();
+                    }
+                }
             }
         }
     }

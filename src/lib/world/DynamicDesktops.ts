@@ -61,10 +61,14 @@ class DynamicDesktops {
 
     // niri's has_windows_or_name, negated; windows Kiri does not manage count too
     private isEmpty(kwinDesktop: KwinDesktop) {
-        if (this.named.has(kwinDesktop.id) || this.isOccupied(kwinDesktop)) {
-            return false;
+        return !this.named.has(kwinDesktop.id) && !this.hasWindows(kwinDesktop);
+    }
+
+    private hasWindows(kwinDesktop: KwinDesktop) {
+        if (this.isOccupied(kwinDesktop)) {
+            return true;
         }
-        return !Workspace.windows.some(kwinClient => !this.gone.has(kwinClient) &&
+        return Workspace.windows.some(kwinClient => !this.gone.has(kwinClient) &&
             (kwinClient.normalWindow || kwinClient.dialog) && !kwinClient.desktopWindow && !kwinClient.dock &&
             kwinClient.desktops.length > 0 && kwinClient.desktops.includes(kwinDesktop));
     }
@@ -319,6 +323,29 @@ class DynamicDesktops {
         }
         kwinDesktop.name = name;
         this.named.add(kwinDesktop.id);
+    }
+
+    // the overview offers to remove it: it has no windows, is not the empty desktop kept at the end (or the top), nor
+    // one of namedDesktops (window rules point at its id; it would come back with a new one at the next start)
+    public isRemovable(kwinDesktop: KwinDesktop) {
+        const desktops = Workspace.desktops;
+        if (desktops.length < 2 || this.hasWindows(kwinDesktop) || this.isConfigNamed(kwinDesktop)) {
+            return false;
+        }
+        return !this.config.enabled || (kwinDesktop !== desktops[desktops.length - 1] && !(this.config.emptyAbove && kwinDesktop === desktops[0]));
+    }
+
+    private isConfigNamed(kwinDesktop: KwinDesktop) {
+        return this.named.has(kwinDesktop.id) && this.config.names.includes(kwinDesktop.name);
+    }
+
+    public remove(kwinDesktop: KwinDesktop) {
+        if (!this.isRemovable(kwinDesktop)) {
+            return;
+        }
+        this.named.delete(kwinDesktop.id);
+        Workspace.removeDesktop(kwinDesktop);
+        this.renumber();
     }
 
     public unsetName() {

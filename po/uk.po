@@ -1645,6 +1645,10 @@ msgid "Hotkey overlay"
 msgstr "Список гарячих клавіш"
 
 #: package/contents/ui/config.ui
+msgid "Hover the name of an empty desktop to remove it"
+msgstr "Наведіть вказівник на назву порожньої стільниці, щоб вилучити її"
+
+#: package/contents/ui/config.ui
 msgid "How a closing window disappears"
 msgstr "Як зникає вікно, що закривається"
 
@@ -2515,6 +2519,10 @@ msgstr "Показувати індикатор вкладок поруч зі �
 #: package/contents/ui/config.ui
 msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
 msgstr "Показує в огляді назву кожної стільниці над нею. Двічі клацніть по назві, щоб змінити її: Enter зберігає, Escape скасовує, порожня назва повертає стільниці її номер. Стільниця з власною назвою лишається, навіть коли вона порожня, як іменовані робочі простори niri"
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end"
+msgstr "Показує в огляді назву кожної стільниці над нею; якщо навести вказівник на назву стільниці без вікон, з’являється кнопка, яка вилучає її. Не пропонується для порожньої стільниці, яку динамічні стільниці тримають у кінці"
 
 #: package/contents/ui/config.ui
 msgid "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens"

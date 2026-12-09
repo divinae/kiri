@@ -807,3 +807,43 @@ tests.register("Overview: a desktop renamed in the overview keeps its name, an e
     overviewPoll(world, [{ t: "rename", d: workspaceMock.desktops[0].id, n: "" }]);
     Assert.equal(workspaceMock.desktops[0].name, "Desktop 1");
 });
+
+tests.register("Overview: an empty desktop can be removed, one with windows or the last empty dynamic one can not", 1, () => {
+    const config = getDefaultConfig();
+    config.dynamicDesktops = true;
+    config.overviewRemoveDesktops = true;
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    workspaceMock.createClients(1);
+    qtMock.fireShortcut("overview");
+    // a named empty desktop in the middle stays until removed
+    overviewPoll(world, [{ t: "rename", d: workspaceMock.desktops[1].id, n: "Later" }]);
+    Assert.equal(workspaceMock.desktops.length, 3);
+    const [full, named, last] = workspaceMock.desktops;
+    let layout = overviewLastLayout();
+    Assert.equalArrays(layout.desktops.map((d: any) => d.rm), [false, true, false]);
+
+    overviewPoll(world, [{ t: "rmdesk", d: full.id }, { t: "rmdesk", d: last.id }]);
+    Assert.equalArrays(workspaceMock.desktops, [full, named, last]);
+    overviewPoll(world, [{ t: "rmdesk", d: named.id }]);
+    Assert.equalArrays(workspaceMock.desktops, [full, last]);
+    layout = overviewLastLayout();
+    Assert.equal(layout.desktops.length, 2);
+});
+
+tests.register("Overview: a desktop of namedDesktops can not be removed", 1, () => {
+    const config = getDefaultConfig();
+    config.dynamicDesktops = true;
+    config.overviewRemoveDesktops = true;
+    config.namedDesktops = JSON.stringify(["browser"]);
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    qtMock.fireShortcut("overview");
+    const browser = workspaceMock.desktops.find(desktop => desktop.name === "browser")!;
+    const layout = overviewLastLayout();
+    Assert.equal(layout.desktops.find((d: any) => d.id === browser.id).rm, false);
+    overviewPoll(world, [{ t: "rmdesk", d: browser.id }]);
+    Assert.assert(workspaceMock.desktops.includes(browser));
+});

@@ -16,6 +16,7 @@ interface Config {
     dndEdgeViewScrollTriggerWidth: number;
     dndEdgeViewScrollDelay: number;
     dndEdgeViewScrollMaxSpeed: number;
+    overviewRemoveDesktops: boolean;
     cursorFollowsFocus: boolean;
     focusFollowsMouse: boolean;
     focusFollowsMouseModifier: string;

@@ -1644,6 +1644,10 @@ msgid "Hotkey overlay"
 msgstr "Tastenkürzel-Übersicht"
 
 #: package/contents/ui/config.ui
+msgid "Hover the name of an empty desktop to remove it"
+msgstr "Mit dem Zeiger über den Namen einer leeren Arbeitsfläche fahren, um sie zu entfernen"
+
+#: package/contents/ui/config.ui
 msgid "How a closing window disappears"
 msgstr "Wie ein schließendes Fenster verschwindet"
 
@@ -2514,6 +2518,10 @@ msgstr "Die Reiteranzeige neben Spalten mit Reitern zeigen"
 #: package/contents/ui/config.ui
 msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
 msgstr "Zeigt in der Übersicht über jeder Arbeitsfläche ihren Namen. Doppelklick auf einen Namen, um ihn zu bearbeiten: Enter übernimmt ihn, Escape bricht ab, ein leerer Name gibt der Arbeitsfläche ihre Nummer zurück. Eine Arbeitsfläche mit eigenem Namen bleibt auch leer erhalten, wie die benannten Arbeitsbereiche von niri"
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end"
+msgstr "Zeigt in der Übersicht über jeder Arbeitsfläche ihren Namen; fährt der Zeiger über den Namen einer Arbeitsfläche ohne Fenster, erscheint ein Knopf, der sie entfernt. Nicht für die leere Arbeitsfläche, die dynamische Arbeitsflächen am Ende behalten"
 
 #: package/contents/ui/config.ui
 msgid "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens"

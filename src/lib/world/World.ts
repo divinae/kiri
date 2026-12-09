@@ -162,7 +162,7 @@ class World {
                 }
             }
         }
-        this.overview = new Overview(this, this.clientManager, this.desktopManager);
+        this.overview = new Overview(this, this.clientManager, this.desktopManager, config.overviewRemoveDesktops);
         if (layout !== null) {
             this.clientManager.prepareRestore(layout.floating, layout.manual, layout.floatingFrames);
         }

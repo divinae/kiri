@@ -25,6 +25,8 @@ class Overview {
         private readonly world: World,
         private readonly clientManager: ClientManager,
         private readonly desktopManager: DesktopManager,
+        // overviewRemoveDesktops: the layout says which desktops can go
+        private readonly removeDesktops: boolean,
     ) {}
 
     public isOpen() {
@@ -92,9 +94,10 @@ class Overview {
             if (kwinDesktop === shown) {
                 current = index;
             }
+            const rm = this.removeDesktops && this.world.dynamicDesktops.isRemovable(kwinDesktop);
             const desktop = this.desktopManager.getDesktopInCurrentActivity(kwinDesktop, output.name);
             if (desktop === undefined) {
-                desktops.push({ id: kwinDesktop.id, scroll: 0, gapH: 0, gapV: 0, area: [0, 0, 0, 0], cols: [], floats: [] });
+                desktops.push({ id: kwinDesktop.id, scroll: 0, gapH: 0, gapV: 0, area: [0, 0, 0, 0], cols: [], floats: [], rm: rm });
                 return;
             }
             const full = desktop.fullScreenArea;
@@ -139,6 +142,7 @@ class Overview {
                 area: [area.x, area.y, area.width, area.height],
                 cols: cols,
                 floats: floats,
+                rm: rm,
             });
         });
         return { screen: screen, current: current, active: activeId, desktops: desktops };
@@ -326,6 +330,14 @@ class Overview {
             }
             this.lastLayout = "";
             this.world.do(clientManager => clientManager.overviewDropFloating(kwinClient, kwinDesktop, event.x, event.y, output));
+            return true;
+        }
+        case "rmdesk": {
+            const kwinDesktop = Workspace.desktops.find(d => d.id === event.d);
+            if (kwinDesktop === undefined) {
+                return false;
+            }
+            this.world.do(() => this.world.dynamicDesktops.remove(kwinDesktop));
             return true;
         }
         case "rename": {
