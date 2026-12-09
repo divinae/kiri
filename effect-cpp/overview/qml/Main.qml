@@ -1795,9 +1795,11 @@ FocusScope {
         }
     }
 
-    // overviewRenameDesktops: each desktop's name in the gap above its top-left corner; a double click edits it.
+    // overviewRenameDesktops: each desktop's name in the gap above its top-left corner; a double click (or F2 for the
+    // current desktop) edits it.
     // overviewRemoveDesktops: hovering the name of a desktop without windows shows a button that removes it
     Repeater {
+        id: desktopNames
         model: root.mine && (root.effect.renameDesktops || root.effect.removeDesktops) ? desktopModel : null
         delegate: Rectangle {
             id: pill
@@ -2085,6 +2087,9 @@ FocusScope {
             event.accepted = true;
         } else if (event.key === Qt.Key_O && (event.modifiers & Qt.MetaModifier)) {
             root.effect.requestClose();
+            event.accepted = true;
+        } else if (event.key === Qt.Key_F2 && event.modifiers === Qt.NoModifier && root.effect.renameDesktops && desktopNames.count > 0) {
+            desktopNames.itemAt(Math.round(root.wsIndex))?.startEditing();
             event.accepted = true;
         } else if (event.key === Qt.Key_Left && (event.modifiers & ~Qt.KeypadModifier) === Qt.NoModifier) {
             root.effect.invokeKiriAction("focus-left");

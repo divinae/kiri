@@ -2517,8 +2517,8 @@ msgid "Show the tab indicator next to tabbed columns"
 msgstr "Показывать индикатор вкладок рядом со столбцами с вкладками"
 
 #: package/contents/ui/config.ui
-msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
-msgstr "Показывает в обзоре имя каждого рабочего стола над ним. Дважды щёлкните по имени, чтобы изменить его: Enter сохраняет, Escape отменяет, пустое имя возвращает рабочему столу его номер. Рабочий стол со своим именем остаётся, даже когда он пуст, как именованные рабочие области niri"
+msgid "Shows each desktop's name above it in the overview. Double-click a name, or press F2 for the current desktop, to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
+msgstr "Показывает в обзоре имя каждого рабочего стола над ним. Дважды щёлкните по имени или нажмите F2 для текущего рабочего стола, чтобы изменить его: Enter сохраняет, Escape отменяет, пустое имя возвращает рабочему столу его номер. Рабочий стол со своим именем остаётся, даже когда он пуст, как именованные рабочие области niri"
 
 #: package/contents/ui/config.ui
 msgid "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end"

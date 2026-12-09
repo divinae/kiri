@@ -2516,8 +2516,8 @@ msgid "Show the tab indicator next to tabbed columns"
 msgstr "Die Reiteranzeige neben Spalten mit Reitern zeigen"
 
 #: package/contents/ui/config.ui
-msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
-msgstr "Zeigt in der Übersicht über jeder Arbeitsfläche ihren Namen. Doppelklick auf einen Namen, um ihn zu bearbeiten: Enter übernimmt ihn, Escape bricht ab, ein leerer Name gibt der Arbeitsfläche ihre Nummer zurück. Eine Arbeitsfläche mit eigenem Namen bleibt auch leer erhalten, wie die benannten Arbeitsbereiche von niri"
+msgid "Shows each desktop's name above it in the overview. Double-click a name, or press F2 for the current desktop, to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
+msgstr "Zeigt in der Übersicht über jeder Arbeitsfläche ihren Namen. Doppelklick auf einen Namen oder F2 für die aktuelle Arbeitsfläche, um ihn zu bearbeiten: Enter übernimmt ihn, Escape bricht ab, ein leerer Name gibt der Arbeitsfläche ihre Nummer zurück. Eine Arbeitsfläche mit eigenem Namen bleibt auch leer erhalten, wie die benannten Arbeitsbereiche von niri"
 
 #: package/contents/ui/config.ui
 msgid "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end"
