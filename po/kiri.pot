@@ -973,6 +973,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr ""
 
 #: package/contents/ui/config.ui
+msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
+msgstr ""
+
+#: package/contents/ui/config.ui
 msgid "A close button in the top right corner of the window under the pointer in the overview"
 msgstr ""
 
@@ -1446,6 +1450,10 @@ msgstr ""
 
 #: package/contents/ui/config.ui
 msgid "Float a window when it is dragged"
+msgstr ""
+
+#: package/contents/ui/config.ui
+msgid "Float/tile button on hovered windows"
 msgstr ""
 
 #: package/contents/ui/config.ui

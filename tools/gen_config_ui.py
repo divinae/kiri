@@ -79,7 +79,7 @@ EFFECT_ONLY = {
     "gestureOverview", "gestureBinds", "gestureDiscreteThreshold", "hotCorner", "hotCornerTopLeft", "hotCornerTopRight", "hotCornerBottomLeft", "hotCornerBottomRight",
     "overviewZoom", "overviewBackdropColor", "overviewBackdropBlur", "overviewBackdropBlurRadius",
     "overviewShadowEnabled", "overviewShadowSoftness", "overviewShadowSpread", "overviewShadowOffsetX", "overviewShadowOffsetY", "overviewShadowColor",
-    "overviewDropNewDesktop", "overviewRenameDesktops", "overviewRemoveDesktops", "overviewCloseButton",
+    "overviewDropNewDesktop", "overviewRenameDesktops", "overviewRemoveDesktops", "overviewCloseButton", "overviewFloatButton",
 }
 # a dynamic property on the widgets (and labels) of such a row
 EFFECT_ONLY_MARK = '<property name="kiriEffectOnly" stdset="0"><bool>true</bool></property>'
@@ -233,6 +233,7 @@ FIELDS = [
     F("overviewRenameDesktops", "Gestures & Overview", "Overview", "", "Shows each desktop's name above it in the overview. Double-click a name, or press F2 for the current desktop, to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces", label_text="Show desktop names, double-click one to rename the desktop"),
     F("overviewRemoveDesktops", "Gestures & Overview", "Overview", "", "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end", label_text="Hover the name of an empty desktop to remove it"),
     F("overviewCloseButton", "Gestures & Overview", "Overview", "", "A close button in the top right corner of the window under the pointer in the overview", label_text="Close button on hovered windows"),
+    F("overviewFloatButton", "Gestures & Overview", "Overview", "", "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats", label_text="Float/tile button on hovered windows"),
     F("overviewShadowEnabled", "Gestures & Overview", "Desktop shadow", "", "A shadow under every desktop in the overview (niri's workspace-shadow)", label_text="Draw desktop shadows in the overview"),
     F("overviewShadowSoftness", "Gestures & Overview", "Desktop shadow", "Softness", "Blur radius of the shadow", suffix="px", hi=1024),
     F("overviewShadowSpread", "Gestures & Overview", "Desktop shadow", "Spread", "How far the shadow grows past the desktop", suffix="px", lo=-1024, hi=1024),

@@ -285,6 +285,11 @@ const configDef = [
         default: false,
     },
     {
+        name: "overviewFloatButton",
+        type: "Bool",
+        default: false,
+    },
+    {
         name: "dndEdgeViewScrollTriggerWidth",
         type: "Double",
         default: 30,

@@ -1546,6 +1546,12 @@ FocusScope {
                     hoverColor: "#da4453"
                     onClicked: tile.kwinWindow.closeWindow()
                 }
+                TileButton {
+                    visible: root.effect.floatButton
+                    icon: "window-restore"
+                    lit: tile.floating
+                    onClicked: root.effect.toggleFloating(tile.wid)
+                }
             }
             // only takes the grab so that a drag is not also a click; the drag itself follows KWin's pointer
             DragHandler {

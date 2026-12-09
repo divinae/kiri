@@ -554,6 +554,7 @@ void OverviewEffect::loadHotCorner()
     m_renameDesktops = style("overviewRenameDesktops", false).toBool();
     m_removeDesktops = style("overviewRemoveDesktops", false).toBool();
     m_closeButton = style("overviewCloseButton", false).toBool();
+    m_floatButton = style("overviewFloatButton", false).toBool();
     qCInfo(KIRI_OVERVIEW) << "overview ring" << m_ringOn << m_ringWidth << m_ringColor.name();
     m_dnd = {
         {QStringLiteral("viewWidth"), kiri.readEntry("dndEdgeViewScrollTriggerWidth", 30.0)},
@@ -1767,6 +1768,11 @@ void OverviewEffect::renameDesktop(const QString &desktopId, const QString &name
 void OverviewEffect::removeDesktop(const QString &desktopId)
 {
     queue(jsonString({{"t", "rmdesk"}, {"d", desktopId}}));
+}
+
+void OverviewEffect::toggleFloating(const QString &windowId)
+{
+    queue(jsonString({{"t", "float"}, {"w", windowId}}));
 }
 
 void OverviewEffect::scrollView(const QString &desktopId, qreal delta, const QString &output, bool gesture)

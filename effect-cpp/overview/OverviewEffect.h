@@ -90,6 +90,8 @@ class OverviewEffect : public QuickSceneEffect
     Q_PROPERTY(bool removeDesktops READ removeDesktops NOTIFY optionsChanged)
     // overviewCloseButton: the hovered window has a close button
     Q_PROPERTY(bool closeButton READ closeButton NOTIFY optionsChanged)
+    // overviewFloatButton: the hovered window has a button that makes it float or tiles it again
+    Q_PROPERTY(bool floatButton READ floatButton NOTIFY optionsChanged)
     Q_PROPERTY(bool closing READ isClosing NOTIFY closingChanged)
     // window id -> rect where kiri_motion paints it at the moment the overview opens (see acquire())
     Q_PROPERTY(QVariantMap startRects READ startRects NOTIFY startRectsChanged)
@@ -172,6 +174,7 @@ public:
     bool renameDesktops() const { return m_renameDesktops; }
     bool removeDesktops() const { return m_removeDesktops; }
     bool closeButton() const { return m_closeButton; }
+    bool floatButton() const { return m_floatButton; }
     bool isClosing() const { return !m_open; }
     QVariantMap startRects() const { return m_startRects; }
     void setSearchText(const QString &text);
@@ -258,6 +261,8 @@ public Q_SLOTS:
     void renameDesktop(const QString &desktopId, const QString &name);
     // the script removes it when it has no windows
     void removeDesktop(const QString &desktopId);
+    // Kiri's toggle floating, for this window
+    void toggleFloating(const QString &windowId);
     void goToDesktop(int index, const QString &output);
     void stepDesktop(int direction, const QString &output);
     void scrollView(const QString &desktopId, qreal delta, const QString &output, bool gesture = false);
@@ -393,6 +398,7 @@ private:
     bool m_renameDesktops = false;
     bool m_removeDesktops = false;
     bool m_closeButton = false;
+    bool m_floatButton = false;
     QColor m_accent;
     // niri's hot-corners: top-left, top-right, bottom-left, bottom-right
     bool m_corners[4] = {true, false, false, false};

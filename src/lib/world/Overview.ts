@@ -332,6 +332,14 @@ class Overview {
             this.world.do(clientManager => clientManager.overviewDropFloating(kwinClient, kwinDesktop, event.x, event.y, output));
             return true;
         }
+        case "float": {
+            const kwinClient = this.clientManager.findClientById(event.w);
+            if (kwinClient === undefined) {
+                return false;
+            }
+            this.world.do(clientManager => clientManager.toggleFloatingClient(kwinClient));
+            return true;
+        }
         case "rmdesk": {
             const kwinDesktop = Workspace.desktops.find(d => d.id === event.d);
             if (kwinDesktop === undefined) {

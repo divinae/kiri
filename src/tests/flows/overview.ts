@@ -847,3 +847,21 @@ tests.register("Overview: a desktop of namedDesktops can not be removed", 1, () 
     overviewPoll(world, [{ t: "rmdesk", d: browser.id }]);
     Assert.assert(workspaceMock.desktops.includes(browser));
 });
+
+tests.register("Overview: the float button makes a window float and tiles it again", 1, () => {
+    const config = getDefaultConfig();
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    const [a, b] = workspaceMock.createClientsWithWidths(200, 200);
+    qtMock.fireShortcut("overview");
+    overviewPoll(world, [{ t: "float", w: String(b.internalId) }]);
+    let layout = overviewLastLayout();
+    Assert.equal(layout.desktops[0].cols.length, 1);
+    Assert.equal(layout.desktops[0].floats[0].id, String(b.internalId));
+
+    overviewPoll(world, [{ t: "float", w: String(b.internalId) }]);
+    layout = overviewLastLayout();
+    Assert.equal(layout.desktops[0].cols.length, 2);
+    Assert.tiledClient(getClientManager(world), b);
+});

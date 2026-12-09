@@ -989,6 +989,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, допускается прозрачность"
 
 #: package/contents/ui/config.ui
+msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
+msgstr "Кнопка на окне под указателем в обзоре, которая делает его плавающим или снова размещает мозаикой (Окно: переключить плавающий режим); она подсвечена, пока окно плавающее"
+
+#: package/contents/ui/config.ui
 msgid "A close button in the top right corner of the window under the pointer in the overview"
 msgstr "Кнопка закрытия в правом верхнем углу окна под указателем в обзоре"
 
@@ -1463,6 +1467,10 @@ msgstr "По видимым: увеличить"
 #: package/contents/ui/config.ui
 msgid "Float a window when it is dragged"
 msgstr "Делать окно плавающим при перетаскивании"
+
+#: package/contents/ui/config.ui
+msgid "Float/tile button on hovered windows"
+msgstr "Кнопка «плавающее/мозаичное» на окне под указателем"
 
 #: package/contents/ui/config.ui
 msgid "Floating or tiled"

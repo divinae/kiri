@@ -988,6 +988,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, Transparenz erlaubt"
 
 #: package/contents/ui/config.ui
+msgid "A button on the window under the pointer in the overview that makes it float, or tiles it again (Window: toggle floating); it is lit while the window floats"
+msgstr "Ein Knopf auf dem Fenster unter dem Zeiger in der Übersicht, der es schweben lässt oder wieder kachelt (Fenster: Schweben umschalten); er leuchtet, solange das Fenster schwebt"
+
+#: package/contents/ui/config.ui
 msgid "A close button in the top right corner of the window under the pointer in the overview"
 msgstr "Ein Schließen-Knopf in der oberen rechten Ecke des Fensters unter dem Zeiger in der Übersicht"
 
@@ -1462,6 +1466,10 @@ msgstr "An sichtbare anpassen: vergrößern"
 #: package/contents/ui/config.ui
 msgid "Float a window when it is dragged"
 msgstr "Ein Fenster beim Ziehen schweben lassen"
+
+#: package/contents/ui/config.ui
+msgid "Float/tile button on hovered windows"
+msgstr "Knopf zum Schweben/Kacheln auf Fenstern unter dem Zeiger"
 
 #: package/contents/ui/config.ui
 msgid "Floating or tiled"
