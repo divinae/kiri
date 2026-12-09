@@ -1393,6 +1393,10 @@ msgid "Draw window shadows"
 msgstr "Малювати тіні вікон"
 
 #: package/contents/ui/config.ui
+msgid "Drop a window between two desktops to make a new desktop there"
+msgstr "Перетягнути вікно між двома стільницями, щоб створити там нову стільницю"
+
+#: package/contents/ui/config.ui
 msgid "Dynamic desktops"
 msgstr "Динамічні стільниці"
 
@@ -2859,6 +2863,10 @@ msgstr "Якщо вимкнено, вставлений текст зберіг�
 #: package/contents/ui/config.ui
 msgid "When off, the wallpaper stays still and only the windows slide while the desktops switch"
 msgstr "Якщо вимкнено, шпалери лишаються на місці й під час перемикання стільниць зсуваються лише вікна"
+
+#: package/contents/ui/config.ui
+msgid "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it"
+msgstr "Якщо в огляді перетягнути вікно й відпустити його в проміжку між двома стільницями, там з’явиться нова стільниця, і вікно переміститься на неї. Якщо на останній стільниці є вікна, під нею показується рядок нової стільниці"
 
 #: package/contents/ui/config.ui
 msgid "Width"

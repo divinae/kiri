@@ -82,6 +82,8 @@ class OverviewEffect : public QuickSceneEffect
     Q_PROPERTY(QColor borderActiveColor READ borderActiveColor NOTIFY optionsChanged)
     Q_PROPERTY(QColor borderInactiveColor READ borderInactiveColor NOTIFY optionsChanged)
     Q_PROPERTY(QColor hintColor READ hintColor NOTIFY optionsChanged)
+    // overviewDropNewDesktop: a window dropped between two desktops makes a new desktop there
+    Q_PROPERTY(bool newDesktopDrop READ newDesktopDrop NOTIFY optionsChanged)
     Q_PROPERTY(bool closing READ isClosing NOTIFY closingChanged)
     // window id -> rect where kiri_motion paints it at the moment the overview opens (see acquire())
     Q_PROPERTY(QVariantMap startRects READ startRects NOTIFY startRectsChanged)
@@ -160,6 +162,7 @@ public:
     QColor borderActiveColor() const { return m_borderActive; }
     QColor borderInactiveColor() const { return m_borderInactive; }
     QColor hintColor() const { return m_hintColor; }
+    bool newDesktopDrop() const { return m_newDesktopDrop; }
     bool isClosing() const { return !m_open; }
     QVariantMap startRects() const { return m_startRects; }
     void setSearchText(const QString &text);
@@ -240,6 +243,8 @@ public Q_SLOTS:
     void dragCancelled(const QString &windowId, const QString &output);
     void dropWindow(const QString &windowId, const QString &desktopId, int column, int tile, const QString &output);
     void dropFloating(const QString &windowId, const QString &desktopId, qreal x, qreal y, const QString &output);
+    // dropped between two desktops: a new desktop at `index`, and the window in it
+    void dropNewDesktop(const QString &windowId, int index, const QString &output);
     void goToDesktop(int index, const QString &output);
     void stepDesktop(int direction, const QString &output);
     void scrollView(const QString &desktopId, qreal delta, const QString &output, bool gesture = false);
@@ -371,6 +376,7 @@ private:
     QColor m_borderActive = QColor(0xff, 0xc8, 0x7f);
     QColor m_borderInactive = QColor(0x50, 0x50, 0x50);
     QColor m_hintColor = QColor(127, 200, 255, 128);
+    bool m_newDesktopDrop = false;
     QColor m_accent;
     // niri's hot-corners: top-left, top-right, bottom-left, bottom-right
     bool m_corners[4] = {true, false, false, false};

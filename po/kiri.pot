@@ -1377,6 +1377,10 @@ msgid "Draw window shadows"
 msgstr ""
 
 #: package/contents/ui/config.ui
+msgid "Drop a window between two desktops to make a new desktop there"
+msgstr ""
+
+#: package/contents/ui/config.ui
 msgid "Dynamic desktops"
 msgstr ""
 
@@ -2842,6 +2846,10 @@ msgstr ""
 
 #: package/contents/ui/config.ui
 msgid "When off, the wallpaper stays still and only the windows slide while the desktops switch"
+msgstr ""
+
+#: package/contents/ui/config.ui
+msgid "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it"
 msgstr ""
 
 #: package/contents/ui/config.ui

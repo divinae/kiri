@@ -79,6 +79,7 @@ EFFECT_ONLY = {
     "gestureOverview", "gestureBinds", "gestureDiscreteThreshold", "hotCorner", "hotCornerTopLeft", "hotCornerTopRight", "hotCornerBottomLeft", "hotCornerBottomRight",
     "overviewZoom", "overviewBackdropColor", "overviewBackdropBlur", "overviewBackdropBlurRadius",
     "overviewShadowEnabled", "overviewShadowSoftness", "overviewShadowSpread", "overviewShadowOffsetX", "overviewShadowOffsetY", "overviewShadowColor",
+    "overviewDropNewDesktop",
 }
 # a dynamic property on the widgets (and labels) of such a row
 EFFECT_ONLY_MARK = '<property name="kiriEffectOnly" stdset="0"><bool>true</bool></property>'
@@ -228,6 +229,7 @@ FIELDS = [
     F("overviewBackdropColor", "Gestures & Overview", "Overview", "Backdrop color", "Color behind the desktops in the overview (niri's backdrop-color)", placeholder="#262626"),
     F("overviewBackdropBlur", "Gestures & Overview", "Overview", "", "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens", label_text="Blurred wallpaper behind the desktops (instead of the plain backdrop color)"),
     F("overviewBackdropBlurRadius", "Gestures & Overview", "Overview", "Wallpaper blur radius", "How strong the wallpaper blur is, 0 to 64 (about that many pixels at a quarter of the screen size, so 48 is a strong blur)", suffix="px", hi=64),
+    F("overviewDropNewDesktop", "Gestures & Overview", "Overview", "", "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it", label_text="Drop a window between two desktops to make a new desktop there"),
     F("overviewShadowEnabled", "Gestures & Overview", "Desktop shadow", "", "A shadow under every desktop in the overview (niri's workspace-shadow)", label_text="Draw desktop shadows in the overview"),
     F("overviewShadowSoftness", "Gestures & Overview", "Desktop shadow", "Softness", "Blur radius of the shadow", suffix="px", hi=1024),
     F("overviewShadowSpread", "Gestures & Overview", "Desktop shadow", "Spread", "How far the shadow grows past the desktop", suffix="px", lo=-1024, hi=1024),

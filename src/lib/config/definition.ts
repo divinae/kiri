@@ -265,6 +265,11 @@ const configDef = [
         default: "#00000050",
     },
     {
+        name: "overviewDropNewDesktop",
+        type: "Bool",
+        default: false,
+    },
+    {
         name: "dndEdgeViewScrollTriggerWidth",
         type: "Double",
         default: 30,

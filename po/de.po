@@ -1392,6 +1392,10 @@ msgid "Draw window shadows"
 msgstr "Fensterschatten zeichnen"
 
 #: package/contents/ui/config.ui
+msgid "Drop a window between two desktops to make a new desktop there"
+msgstr "Ein Fenster zwischen zwei Arbeitsflächen ablegen, um dort eine neue Arbeitsfläche anzulegen"
+
+#: package/contents/ui/config.ui
 msgid "Dynamic desktops"
 msgstr "Dynamische Arbeitsflächen"
 
@@ -2858,6 +2862,10 @@ msgstr "Wenn aus, bleibt der eingefügte Text erhalten, wird aber nicht verwende
 #: package/contents/ui/config.ui
 msgid "When off, the wallpaper stays still and only the windows slide while the desktops switch"
 msgstr "Wenn aus, bleibt das Hintergrundbild stehen und beim Wechsel der Arbeitsflächen gleiten nur die Fenster"
+
+#: package/contents/ui/config.ui
+msgid "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it"
+msgstr "Wird ein Fenster in der Übersicht gezogen und in der Lücke zwischen zwei Arbeitsflächen abgelegt, entsteht dort eine neue Arbeitsfläche und das Fenster kommt hinein. Hat die letzte Arbeitsfläche Fenster, erscheint darunter eine Zeile für eine neue Arbeitsfläche"
 
 #: package/contents/ui/config.ui
 msgid "Width"

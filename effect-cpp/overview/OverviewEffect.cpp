@@ -550,6 +550,7 @@ void OverviewEffect::loadHotCorner()
         m_hintColor = m_accent;
         m_hintColor.setAlpha(alpha);
     }
+    m_newDesktopDrop = style("overviewDropNewDesktop", false).toBool();
     qCInfo(KIRI_OVERVIEW) << "overview ring" << m_ringOn << m_ringWidth << m_ringColor.name();
     m_dnd = {
         {QStringLiteral("viewWidth"), kiri.readEntry("dndEdgeViewScrollTriggerWidth", 30.0)},
@@ -1747,6 +1748,12 @@ void OverviewEffect::dropFloating(const QString &windowId, const QString &deskto
 {
     m_noCloseUntil = now() + 700;
     queue(jsonString({{"t", "dropf"}, {"w", windowId}, {"d", desktopId}, {"x", x}, {"y", y}, {"o", output}}));
+}
+
+void OverviewEffect::dropNewDesktop(const QString &windowId, int index, const QString &output)
+{
+    m_noCloseUntil = now() + 700;
+    queue(jsonString({{"t", "dropnew"}, {"w", windowId}, {"i", index}, {"o", output}}));
 }
 
 void OverviewEffect::scrollView(const QString &desktopId, qreal delta, const QString &output, bool gesture)

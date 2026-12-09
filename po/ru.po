@@ -1393,6 +1393,10 @@ msgid "Draw window shadows"
 msgstr "Рисовать тени окон"
 
 #: package/contents/ui/config.ui
+msgid "Drop a window between two desktops to make a new desktop there"
+msgstr "Перетащить окно между двумя рабочими столами, чтобы создать там новый рабочий стол"
+
+#: package/contents/ui/config.ui
 msgid "Dynamic desktops"
 msgstr "Динамические рабочие столы"
 
@@ -2859,6 +2863,10 @@ msgstr "Если выключено, вставленный текст сохр�
 #: package/contents/ui/config.ui
 msgid "When off, the wallpaper stays still and only the windows slide while the desktops switch"
 msgstr "Если выключено, обои остаются на месте и при переключении рабочих столов сдвигаются только окна"
+
+#: package/contents/ui/config.ui
+msgid "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it"
+msgstr "Если в обзоре перетащить окно и отпустить его в промежутке между двумя рабочими столами, там появится новый рабочий стол, и окно переместится на него. Если на последнем рабочем столе есть окна, под ним показывается строка нового рабочего стола"
 
 #: package/contents/ui/config.ui
 msgid "Width"

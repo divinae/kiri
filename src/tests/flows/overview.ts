@@ -759,3 +759,31 @@ tests.register("Overview: a window that appears or a desktop switch asks the eff
         qmlBase = originalQmlBase;
     }
 });
+
+tests.register("Overview: a window dropped between two desktops makes a new desktop there", 1, () => {
+    const config = getDefaultConfig();
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    const [a, b] = workspaceMock.createClientsWithWidths(200, 200);
+    const [desktop0, desktop1] = workspaceMock.desktops;
+    const count = workspaceMock.desktops.length;
+    qtMock.fireShortcut("overview");
+
+    overviewPoll(world, [{ t: "dropnew", w: String(b.internalId), i: 1 }]);
+    Assert.equal(workspaceMock.desktops.length, count + 1);
+    const made = workspaceMock.desktops[1];
+    Assert.assert(made !== desktop0 && made !== desktop1, { message: "a new desktop between the two" });
+    Assert.equal(workspaceMock.desktops[2], desktop1);
+    Assert.equalArrays(b.desktops, [made]);
+    Assert.equalArrays(a.desktops, [desktop0]);
+    Assert.tiledClient(getClientManager(world), b);
+    const layout = overviewLastLayout();
+    Assert.equal(layout.desktops[1].id, made.id);
+    Assert.equal(layout.desktops[1].cols.length, 1);
+    Assert.equal(layout.desktops[1].cols[0].wins[0].id, String(b.internalId));
+
+    // at the end, after the last desktop (the New desktop row)
+    overviewPoll(world, [{ t: "dropnew", w: String(a.internalId), i: workspaceMock.desktops.length }]);
+    Assert.equalArrays(a.desktops, [workspaceMock.desktops[workspaceMock.desktops.length - 1]]);
+});

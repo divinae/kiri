@@ -328,6 +328,25 @@ class Overview {
             this.world.do(clientManager => clientManager.overviewDropFloating(kwinClient, kwinDesktop, event.x, event.y, output));
             return true;
         }
+        case "dropnew": {
+            // dropped between two desktops: a new desktop at index `i` and the window in it
+            const kwinClient = this.clientManager.findClientById(event.w);
+            if (kwinClient === undefined || typeof event.i !== "number") {
+                return false;
+            }
+            this.endDrag();
+            this.lastLayout = "";
+            this.world.do(clientManager => {
+                const kwinDesktop = this.world.dynamicDesktops.createAt(event.i);
+                if (clientManager.findTiledWindow(kwinClient) !== null) {
+                    clientManager.overviewDrop(kwinClient, kwinDesktop, 0, -1, output.name);
+                } else {
+                    const g = kwinClient.frameGeometry;
+                    clientManager.overviewDropFloating(kwinClient, kwinDesktop, g.x, g.y, output);
+                }
+            });
+            return true;
+        }
         }
         return false;
     }

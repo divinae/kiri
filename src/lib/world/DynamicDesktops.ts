@@ -373,7 +373,7 @@ class DynamicDesktops {
 
     // niri's add_or_reuse_empty_workspace_at
     public emptyDesktopNextToCurrent(below: boolean) {
-        let desktops = Workspace.desktops;
+        const desktops = Workspace.desktops;
         const index = below ? desktops.indexOf(Workspace.currentDesktop) + 1 : desktops.indexOf(Workspace.currentDesktop);
         if (index < 0) {
             return null;
@@ -384,19 +384,25 @@ class DynamicDesktops {
         if (desktops.length - 1 <= index && this.isEmpty(desktops[desktops.length - 1])) {
             return desktops.length - 1;
         }
+        this.createAt(index);
+        return Math.min(index, Workspace.desktops.length - 1);
+    }
+
+    // a new desktop at `index`, kept until a window lands on it
+    public createAt(index: number): KwinDesktop {
+        index = Math.max(0, Math.min(index, Workspace.desktops.length));
         const wasSuspended = this.suspended;
         this.suspended = true;
         try {
-            Workspace.createDesktop(Math.min(index, desktops.length), DynamicDesktops.freeName());
+            Workspace.createDesktop(index, DynamicDesktops.freeName());
             this.touched = true;
             this.renumber();
         } finally {
             this.suspended = wasSuspended;
         }
-        desktops = Workspace.desktops;
-        const made = desktops[Math.min(index, desktops.length - 1)];
+        const made = Workspace.desktops[Math.min(index, Workspace.desktops.length - 1)];
         this.reserved = { id: made.id, until: Date.now() + 3000 };
-        return Math.min(index, desktops.length - 1);
+        return made;
     }
 }
 

@@ -754,6 +754,7 @@ FocusScope {
         const floating = dragFloating;
         const ox = dragX - grabbed.grabX, oy = dragY - grabbed.grabY;
         const fdi = floating && dragInside ? desktopAt(dragY) : -1;
+        const newAt = newDeskAt;
         // let go over another output: its scene has published where the drop goes
         const away = dragInside ? {} : effect.dropTarget();
         tile.settleAnim = false;
@@ -773,7 +774,10 @@ FocusScope {
             tile.offX = 0;
             tile.offY = 0;
         };
-        if (floating && away.did !== undefined) {
+        if (newAt >= 0) {
+            hold();
+            effect.dropNewDesktop(wid, newAt, outName);
+        } else if (floating && away.did !== undefined) {
             hold();
             effect.dropFloating(wid, away.did, away.x, away.y, away.out);
         } else if (floating) {
@@ -893,6 +897,30 @@ FocusScope {
         return -1;
     }
     readonly property bool dragInside: dragX >= 0 && dragX < width && dragY >= 0 && dragY < height
+    // overviewDropNewDesktop: where a dropped window makes a new desktop (its index), -1 when it would not
+    property int newDeskAt: -1
+    // below the last desktop while a window is dragged, unless that one is empty already (dynamic desktops keep one there)
+    readonly property bool newRowShown: {
+        const n = lay.desktops.length;
+        if (!effect.newDesktopDrop || dragWid === "" || n === 0) {
+            return false;
+        }
+        const last = lay.desktops[n - 1];
+        return last.cols.length > 0 || (last.floats || []).length > 0;
+    }
+    // the gap above desktop i (between i - 1 and i) gives index i, the New desktop row the index after the last one
+    function newDesktopAt(y) {
+        if (!effect.newDesktopDrop) {
+            return -1;
+        }
+        const n = lay.desktops.length;
+        for (let i = 1; i < n; i++) {
+            if (y >= wsY(i) - gap && y < wsY(i)) {
+                return i;
+            }
+        }
+        return newRowShown && y >= wsY(n) - gap && y < wsY(n) + wsH ? n : -1;
+    }
     // another output's window is dragged over this one (pointer and tile in global coordinates)
     readonly property var foreignDrag: { const d = effect.drag; return d.wid !== undefined && d.out !== outName && dragWid === "" ? d : null; }
     onForeignDragChanged: updateHint()
@@ -903,7 +931,8 @@ FocusScope {
         const g = targetScreen ? targetScreen.geometry : null;
         const px = fd ? fd.x - g.x : dragX;
         const py = fd ? fd.y - g.y : dragY;
-        const di = (own || (fd && mine && px >= 0 && px < width && py >= 0 && py < height)) ? desktopAt(py) : -1;
+        newDeskAt = own ? newDesktopAt(py) : -1;
+        const di = newDeskAt < 0 && (own || (fd && mine && px >= 0 && px < width && py >= 0 && py < height)) ? desktopAt(py) : -1;
         const target = di < 0 ? {} : { out: outName, did: lay.desktops[di].id, floating: floating };
         if (di >= 0 && floating) {
             if (fd) {
@@ -1729,6 +1758,41 @@ FocusScope {
         width: root.hint && root.hint.rect ? root.hint.rect.w * root.zm : 0
         height: root.hint && root.hint.rect ? root.hint.rect.h * root.zm : 0
         z: 50
+    }
+
+    // overviewDropNewDesktop: the gap a dropped window makes a new desktop in
+    Rectangle {
+        readonly property int at: root.dragWid !== "" ? root.newDeskAt : -1
+        visible: root.mine && at > 0 && at < root.lay.desktops.length
+        color: root.hintColor
+        x: root.x0
+        y: root.wsY(at) - root.gap * 0.8
+        width: root.wsW
+        height: root.gap * 0.6
+        radius: height / 2
+        z: 50
+    }
+    // the New desktop row under the last desktop, lit while a drop there would make one
+    Rectangle {
+        visible: root.mine && root.newRowShown
+        x: root.x0
+        y: root.wsY(root.lay.desktops.length)
+        width: root.wsW
+        height: root.wsH
+        radius: root.effect.cornerRadius * root.zm
+        color: root.dragWid !== "" && root.newDeskAt === root.lay.desktops.length ? root.hintColor : Qt.rgba(1, 1, 1, 0.05)
+        border.width: 2
+        border.color: Qt.rgba(1, 1, 1, 0.25)
+        z: 5
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: Kirigami.Units.iconSizes.huge
+            height: width
+            source: "list-add"
+            color: "white"
+            isMask: true
+            opacity: 0.6
+        }
     }
 
     // the panels, fading out as the overview opens. Over the tiles, like over windows in the normal view, but under the
