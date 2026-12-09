@@ -973,6 +973,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr ""
 
 #: package/contents/ui/config.ui
+msgid "A close button in the top right corner of the window under the pointer in the overview"
+msgstr ""
+
+#: package/contents/ui/config.ui
 msgid "A lone column fills the width of the screen; it goes back to its own width when another column appears. Columns you resized yourself are left alone"
 msgstr ""
 
@@ -1158,6 +1162,10 @@ msgstr ""
 
 #: package/contents/ui/config.ui
 msgid "Close"
+msgstr ""
+
+#: package/contents/ui/config.ui
+msgid "Close button on hovered windows"
 msgstr ""
 
 #: package/contents/ui/config.ui

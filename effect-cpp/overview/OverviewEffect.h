@@ -88,6 +88,8 @@ class OverviewEffect : public QuickSceneEffect
     Q_PROPERTY(bool renameDesktops READ renameDesktops NOTIFY optionsChanged)
     // overviewRemoveDesktops: the desktops' names are shown, an empty desktop's has a button that removes it
     Q_PROPERTY(bool removeDesktops READ removeDesktops NOTIFY optionsChanged)
+    // overviewCloseButton: the hovered window has a close button
+    Q_PROPERTY(bool closeButton READ closeButton NOTIFY optionsChanged)
     Q_PROPERTY(bool closing READ isClosing NOTIFY closingChanged)
     // window id -> rect where kiri_motion paints it at the moment the overview opens (see acquire())
     Q_PROPERTY(QVariantMap startRects READ startRects NOTIFY startRectsChanged)
@@ -169,6 +171,7 @@ public:
     bool newDesktopDrop() const { return m_newDesktopDrop; }
     bool renameDesktops() const { return m_renameDesktops; }
     bool removeDesktops() const { return m_removeDesktops; }
+    bool closeButton() const { return m_closeButton; }
     bool isClosing() const { return !m_open; }
     QVariantMap startRects() const { return m_startRects; }
     void setSearchText(const QString &text);
@@ -389,6 +392,7 @@ private:
     bool m_newDesktopDrop = false;
     bool m_renameDesktops = false;
     bool m_removeDesktops = false;
+    bool m_closeButton = false;
     QColor m_accent;
     // niri's hot-corners: top-left, top-right, bottom-left, bottom-right
     bool m_corners[4] = {true, false, false, false};

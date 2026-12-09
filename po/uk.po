@@ -989,6 +989,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, дозволено прозорість"
 
 #: package/contents/ui/config.ui
+msgid "A close button in the top right corner of the window under the pointer in the overview"
+msgstr "Кнопка закриття у верхньому правому куті вікна під вказівником в огляді"
+
+#: package/contents/ui/config.ui
 msgid "A lone column fills the width of the screen; it goes back to its own width when another column appears. Columns you resized yourself are left alone"
 msgstr "Єдиний стовпець займає всю ширину екрана; коли з’являється інший стовпець, він повертається до своєї ширини. Стовпці, розмір яких ви змінили самі, не чіпаються"
 
@@ -1175,6 +1179,10 @@ msgstr "Центрування"
 #: package/contents/ui/config.ui
 msgid "Close"
 msgstr "Закрити"
+
+#: package/contents/ui/config.ui
+msgid "Close button on hovered windows"
+msgstr "Кнопка закриття на вікні під вказівником"
 
 #: package/contents/ui/config.ui
 msgid "Closing windows"

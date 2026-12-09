@@ -280,6 +280,11 @@ const configDef = [
         default: false,
     },
     {
+        name: "overviewCloseButton",
+        type: "Bool",
+        default: false,
+    },
+    {
         name: "dndEdgeViewScrollTriggerWidth",
         type: "Double",
         default: 30,

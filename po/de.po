@@ -988,6 +988,10 @@ msgid "#RRGGBBAA, alpha allowed"
 msgstr "#RRGGBBAA, Transparenz erlaubt"
 
 #: package/contents/ui/config.ui
+msgid "A close button in the top right corner of the window under the pointer in the overview"
+msgstr "Ein Schließen-Knopf in der oberen rechten Ecke des Fensters unter dem Zeiger in der Übersicht"
+
+#: package/contents/ui/config.ui
 msgid "A lone column fills the width of the screen; it goes back to its own width when another column appears. Columns you resized yourself are left alone"
 msgstr "Eine einzelne Spalte füllt die Breite des Bildschirms; sie kehrt zu ihrer eigenen Breite zurück, wenn eine weitere Spalte erscheint. Spalten, deren Größe Sie selbst geändert haben, bleiben unberührt"
 
@@ -1174,6 +1178,10 @@ msgstr "Zentrieren"
 #: package/contents/ui/config.ui
 msgid "Close"
 msgstr "Schließen"
+
+#: package/contents/ui/config.ui
+msgid "Close button on hovered windows"
+msgstr "Schließen-Knopf auf Fenstern unter dem Zeiger"
 
 #: package/contents/ui/config.ui
 msgid "Closing windows"

@@ -129,6 +129,35 @@ FocusScope {
         }
     }
 
+    // a round button on the hovered window (overviewCloseButton and the ones next to it); `lit` shows a state that is on
+    component TileButton: Rectangle {
+        id: tb
+        property string icon
+        property color hoverColor: root.ringColor
+        property bool lit: false
+        signal clicked()
+        width: Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing
+        height: width
+        radius: width / 2
+        color: tbHover.hovered ? hoverColor : (lit ? Qt.rgba(root.ringColor.r, root.ringColor.g, root.ringColor.b, 0.7) : Qt.rgba(0, 0, 0, 0.6))
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: Kirigami.Units.iconSizes.small
+            height: width
+            source: tb.icon
+            color: "white"
+            isMask: true
+        }
+        HoverHandler {
+            id: tbHover
+        }
+        // takes the click for itself, so that the tile's own handlers do not activate or lift the window
+        TapHandler {
+            gesturePolicy: TapHandler.WithinBounds
+            onTapped: tb.clicked()
+        }
+    }
+
     property var lay: ({ screen: { x: 0, y: 0, w: 1, h: 1 }, current: 0, active: "", desktops: [] })
     readonly property real p: effect.progress
     readonly property real pc: Math.max(0, Math.min(1, effect.progress))
@@ -1495,6 +1524,28 @@ FocusScope {
                     }
                 }
                 onTapped: root.effect.activateWindow(tile.wid, tile.did, tile.di, root.outName)
+            }
+            // the buttons on the window under the pointer, once the overview is fully open and nothing is held
+            HoverHandler {
+                id: tileHover
+                blocking: true
+            }
+            readonly property bool controls: tileHover.hovered && root.pc > 0.99 && !root.effect.closing && root.dragWid === ""
+                && root.pressWid === "" && !tile.closing && tile.shown
+            Row {
+                anchors.top: parent.top
+                anchors.right: parent.right
+                anchors.margins: Kirigami.Units.smallSpacing
+                layoutDirection: Qt.RightToLeft
+                spacing: Kirigami.Units.smallSpacing
+                visible: tile.controls
+                z: 1
+                TileButton {
+                    visible: root.effect.closeButton && tile.kwinWindow !== null && tile.kwinWindow.closeable
+                    icon: "window-close"
+                    hoverColor: "#da4453"
+                    onClicked: tile.kwinWindow.closeWindow()
+                }
             }
             // only takes the grab so that a drag is not also a click; the drag itself follows KWin's pointer
             DragHandler {
