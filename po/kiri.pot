@@ -2477,6 +2477,10 @@ msgid "Show a focus ring around the focused window"
 msgstr ""
 
 #: package/contents/ui/config.ui
+msgid "Show desktop names, double-click one to rename the desktop"
+msgstr ""
+
+#: package/contents/ui/config.ui
 msgid "Show hotkey overlay"
 msgstr ""
 
@@ -2490,6 +2494,10 @@ msgstr ""
 
 #: package/contents/ui/config.ui
 msgid "Show the tab indicator next to tabbed columns"
+msgstr ""
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
 msgstr ""
 
 #: package/contents/ui/config.ui

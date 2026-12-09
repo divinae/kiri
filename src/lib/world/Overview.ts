@@ -328,6 +328,14 @@ class Overview {
             this.world.do(clientManager => clientManager.overviewDropFloating(kwinClient, kwinDesktop, event.x, event.y, output));
             return true;
         }
+        case "rename": {
+            const kwinDesktop = Workspace.desktops.find(d => d.id === event.d);
+            if (kwinDesktop === undefined || typeof event.n !== "string") {
+                return false;
+            }
+            this.world.do(() => this.world.dynamicDesktops.rename(kwinDesktop, event.n));
+            return true;
+        }
         case "dropnew": {
             // dropped between two desktops: a new desktop at index `i` and the window in it
             const kwinClient = this.clientManager.findClientById(event.w);

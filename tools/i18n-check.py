@@ -13,7 +13,7 @@ KEYWORDS = [
 PRODUCTS = ["Kiri", "niri", "KWin", "KDE", "Plasma", "Karousel"]
 # hyphenated English words that are prose, not niri words
 PROSE = {"previous-used", "full-screen", "one-time", "log-out", "re-read", "see-through", "three-finger", "four-finger", "two-finger",
-         "edge-to-edge", "screen-edge", "re-fullscreen", "top-left", "cross-fade", "open-floating", "set-up", "built-in", "per-window"}
+         "edge-to-edge", "screen-edge", "re-fullscreen", "top-left", "cross-fade", "open-floating", "set-up", "built-in", "per-window", "double-click"}
 # texts that are not texts (the language code of the translation)
 SKIP = {"en"}
 # a translation may show the key names the way KDE shows them in that language (the key itself is stored in English)

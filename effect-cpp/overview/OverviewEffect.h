@@ -84,6 +84,8 @@ class OverviewEffect : public QuickSceneEffect
     Q_PROPERTY(QColor hintColor READ hintColor NOTIFY optionsChanged)
     // overviewDropNewDesktop: a window dropped between two desktops makes a new desktop there
     Q_PROPERTY(bool newDesktopDrop READ newDesktopDrop NOTIFY optionsChanged)
+    // overviewRenameDesktops: the desktops' names are shown, a double click edits one
+    Q_PROPERTY(bool renameDesktops READ renameDesktops NOTIFY optionsChanged)
     Q_PROPERTY(bool closing READ isClosing NOTIFY closingChanged)
     // window id -> rect where kiri_motion paints it at the moment the overview opens (see acquire())
     Q_PROPERTY(QVariantMap startRects READ startRects NOTIFY startRectsChanged)
@@ -163,6 +165,7 @@ public:
     QColor borderInactiveColor() const { return m_borderInactive; }
     QColor hintColor() const { return m_hintColor; }
     bool newDesktopDrop() const { return m_newDesktopDrop; }
+    bool renameDesktops() const { return m_renameDesktops; }
     bool isClosing() const { return !m_open; }
     QVariantMap startRects() const { return m_startRects; }
     void setSearchText(const QString &text);
@@ -245,6 +248,8 @@ public Q_SLOTS:
     void dropFloating(const QString &windowId, const QString &desktopId, qreal x, qreal y, const QString &output);
     // dropped between two desktops: a new desktop at `index`, and the window in it
     void dropNewDesktop(const QString &windowId, int index, const QString &output);
+    // a name typed in the overview (empty: back to the desktop's number)
+    void renameDesktop(const QString &desktopId, const QString &name);
     void goToDesktop(int index, const QString &output);
     void stepDesktop(int direction, const QString &output);
     void scrollView(const QString &desktopId, qreal delta, const QString &output, bool gesture = false);
@@ -377,6 +382,7 @@ private:
     QColor m_borderInactive = QColor(0x50, 0x50, 0x50);
     QColor m_hintColor = QColor(127, 200, 255, 128);
     bool m_newDesktopDrop = false;
+    bool m_renameDesktops = false;
     QColor m_accent;
     // niri's hot-corners: top-left, top-right, bottom-left, bottom-right
     bool m_corners[4] = {true, false, false, false};

@@ -1795,6 +1795,90 @@ FocusScope {
         }
     }
 
+    // overviewRenameDesktops: each desktop's name in the gap above its top-left corner; a double click edits it
+    Repeater {
+        model: root.mine && root.effect.renameDesktops ? desktopModel : null
+        delegate: Rectangle {
+            id: pill
+            required property var desktop
+            required property int index
+            property bool editing: false
+            readonly property bool current: index === Math.round(root.wsIndex)
+            function startEditing() {
+                nameInput.text = desktop.name;
+                editing = true;
+                nameInput.forceActiveFocus();
+                nameInput.selectAll();
+            }
+            function finishEditing(apply) {
+                if (!editing) {
+                    return;
+                }
+                // not when the focus has already gone on, e.g. to the name of another desktop
+                const hadFocus = nameInput.activeFocus;
+                editing = false;
+                const name = nameInput.text.trim();
+                if (apply && name !== desktop.name) {
+                    root.effect.renameDesktop(desktop.id, name);
+                }
+                if (hadFocus) {
+                    searchField.forceActiveFocus();
+                }
+            }
+            x: root.x0
+            y: root.wsY(index) - root.gap / 2 - height / 2
+            width: (editing ? Math.max(nameInput.implicitWidth, 6 * Kirigami.Units.gridUnit) : nameText.implicitWidth) + 2 * Kirigami.Units.largeSpacing
+            height: nameText.implicitHeight + 2 * Kirigami.Units.smallSpacing
+            radius: height / 2
+            color: Qt.rgba(0, 0, 0, current || editing ? 0.6 : 0.4)
+            border.width: editing ? 1 : 0
+            border.color: root.ringColor
+            opacity: root.pc
+            visible: opacity > 0 && y + height > 0 && y < root.height
+            z: 60
+            Text {
+                id: nameText
+                anchors.centerIn: parent
+                visible: !pill.editing
+                text: pill.desktop ? pill.desktop.name : ""
+                font: Kirigami.Theme.defaultFont
+                color: "white"
+                opacity: pill.current ? 1 : 0.75
+            }
+            TextInput {
+                id: nameInput
+                anchors.centerIn: parent
+                visible: pill.editing
+                font: nameText.font
+                color: "white"
+                selectByMouse: true
+                selectionColor: root.ringColor
+                onAccepted: pill.finishEditing(true)
+                onActiveFocusChanged: {
+                    if (!activeFocus) {
+                        pill.finishEditing(true);
+                    }
+                    // what the text field leaves (Enter after accepted, arrows at the ends) must not reach the overview
+                    Keys.priority: Keys.AfterItem
+                    Keys.onPressed: event => {
+                        if ([Qt.Key_Return, Qt.Key_Enter, Qt.Key_Up, Qt.Key_Down, Qt.Key_Left, Qt.Key_Right].includes(event.key)) {
+                            event.accepted = true;
+                        }
+                    }
+                }
+                Keys.onEscapePressed: event => {
+                    pill.finishEditing(false);
+                    event.accepted = true;
+                }
+            }
+            // takes the clicks, so that a click on the name does nothing else
+            TapHandler {
+                gesturePolicy: TapHandler.WithinBounds
+                onDoubleTapped: pill.startEditing()
+            }
+        }
+    }
+
     // the panels, fading out as the overview opens. Over the tiles, like over windows in the normal view, but under the
     // windows KWin stacks above them (an active full-screen window), so such a window covers them as it grows back.
     // A panel under a full-screen window is not on screen before or after the overview, so it does not fade in at all

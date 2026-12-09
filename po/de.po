@@ -2492,6 +2492,10 @@ msgid "Show a focus ring around the focused window"
 msgstr "Einen Fokusring um das Fenster mit Fokus zeigen"
 
 #: package/contents/ui/config.ui
+msgid "Show desktop names, double-click one to rename the desktop"
+msgstr "Namen der Arbeitsflächen zeigen, Doppelklick auf einen benennt die Arbeitsfläche um"
+
+#: package/contents/ui/config.ui
 msgid "Show hotkey overlay"
 msgstr "Tastenkürzel-Übersicht anzeigen"
 
@@ -2506,6 +2510,10 @@ msgstr "Den Einfügehinweis zeigen"
 #: package/contents/ui/config.ui
 msgid "Show the tab indicator next to tabbed columns"
 msgstr "Die Reiteranzeige neben Spalten mit Reitern zeigen"
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
+msgstr "Zeigt in der Übersicht über jeder Arbeitsfläche ihren Namen. Doppelklick auf einen Namen, um ihn zu bearbeiten: Enter übernimmt ihn, Escape bricht ab, ein leerer Name gibt der Arbeitsfläche ihre Nummer zurück. Eine Arbeitsfläche mit eigenem Namen bleibt auch leer erhalten, wie die benannten Arbeitsbereiche von niri"
 
 #: package/contents/ui/config.ui
 msgid "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens"

@@ -787,3 +787,23 @@ tests.register("Overview: a window dropped between two desktops makes a new desk
     overviewPoll(world, [{ t: "dropnew", w: String(a.internalId), i: workspaceMock.desktops.length }]);
     Assert.equalArrays(a.desktops, [workspaceMock.desktops[workspaceMock.desktops.length - 1]]);
 });
+
+tests.register("Overview: a desktop renamed in the overview keeps its name, an empty one gives the number back", 1, () => {
+    const config = getDefaultConfig();
+    config.dynamicDesktops = true;
+    const { qtMock, workspaceMock, world } = init(config);
+    overviewCalls.length = 0;
+
+    workspaceMock.createClients(1);
+    qtMock.fireShortcut("overview");
+    const last = workspaceMock.desktops[workspaceMock.desktops.length - 1];
+    overviewPoll(world, [{ t: "rename", d: workspaceMock.desktops[0].id, n: "  Work  " }]);
+    Assert.equal(workspaceMock.desktops[0].name, "Work");
+
+    // a name taken by another desktop is refused
+    overviewPoll(world, [{ t: "rename", d: last.id, n: "Work" }]);
+    Assert.assert(last.name !== "Work", { message: "two desktops never share a name" });
+
+    overviewPoll(world, [{ t: "rename", d: workspaceMock.desktops[0].id, n: "" }]);
+    Assert.equal(workspaceMock.desktops[0].name, "Desktop 1");
+});

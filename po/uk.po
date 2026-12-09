@@ -2493,6 +2493,10 @@ msgid "Show a focus ring around the focused window"
 msgstr "Показувати рамку фокуса навколо вікна у фокусі"
 
 #: package/contents/ui/config.ui
+msgid "Show desktop names, double-click one to rename the desktop"
+msgstr "Показувати назви стільниць, подвійне клацання по назві перейменовує стільницю"
+
+#: package/contents/ui/config.ui
 msgid "Show hotkey overlay"
 msgstr "Показати список гарячих клавіш"
 
@@ -2507,6 +2511,10 @@ msgstr "Показувати підказку вставлення"
 #: package/contents/ui/config.ui
 msgid "Show the tab indicator next to tabbed columns"
 msgstr "Показувати індикатор вкладок поруч зі стовпцями з вкладками"
+
+#: package/contents/ui/config.ui
+msgid "Shows each desktop's name above it in the overview. Double-click a name to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces"
+msgstr "Показує в огляді назву кожної стільниці над нею. Двічі клацніть по назві, щоб змінити її: Enter зберігає, Escape скасовує, порожня назва повертає стільниці її номер. Стільниця з власною назвою лишається, навіть коли вона порожня, як іменовані робочі простори niri"
 
 #: package/contents/ui/config.ui
 msgid "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens"

@@ -298,22 +298,31 @@ class DynamicDesktops {
 
 
     public setName(name: string) {
+        if (name.trim() !== "") {
+            this.rename(Workspace.currentDesktop, name);
+        }
+    }
+
+    // an empty name gives the desktop the name of its place back
+    public rename(kwinDesktop: KwinDesktop, name: string) {
         name = name.trim();
-        const current = Workspace.currentDesktop;
-        if (name === "" || (this.findByName(name) !== undefined && this.findByName(name) !== current)) {
+        if (name === "") {
+            if (this.named.delete(kwinDesktop.id)) {
+                kwinDesktop.name = DynamicDesktops.freeName();
+                this.renumber();
+            }
             return;
         }
-        current.name = name;
-        this.named.add(current.id);
+        const other = this.findByName(name);
+        if (other !== undefined && other !== kwinDesktop) {
+            return;
+        }
+        kwinDesktop.name = name;
+        this.named.add(kwinDesktop.id);
     }
 
     public unsetName() {
-        const current = Workspace.currentDesktop;
-        if (!this.named.delete(current.id)) {
-            return;
-        }
-        current.name = DynamicDesktops.freeName();
-        this.renumber();
+        this.rename(Workspace.currentDesktop, "");
     }
 
 
