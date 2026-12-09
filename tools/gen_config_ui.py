@@ -77,7 +77,7 @@ EFFECT_ONLY = {
     "focusFollowsMouseModifier", "pointerBinds", "middleDragScroll", "tabIndicatorWheelSwitches",
     "dndEdgeWorkspaceSwitchTriggerHeight", "dndEdgeWorkspaceSwitchDelay", "dndEdgeWorkspaceSwitchMaxSpeed",
     "gestureOverview", "gestureBinds", "gestureDiscreteThreshold", "hotCorner", "hotCornerTopLeft", "hotCornerTopRight", "hotCornerBottomLeft", "hotCornerBottomRight",
-    "overviewZoom", "overviewBackdropColor", "overviewBackdropBlur", "overviewBackdropBlurRadius",
+    "overviewZoom", "overviewBackdropColor", "overviewBackdropBlur", "overviewBackdropBlurRadius", "overviewDesktopCornerRadius",
     "overviewShadowEnabled", "overviewShadowSoftness", "overviewShadowSpread", "overviewShadowOffsetX", "overviewShadowOffsetY", "overviewShadowColor",
     "overviewDropNewDesktop", "overviewRenameDesktops", "overviewRemoveDesktops", "overviewCloseButton", "overviewFloatButton", "overviewStackButton",
 }
@@ -229,6 +229,7 @@ FIELDS = [
     F("overviewBackdropColor", "Gestures & Overview", "Overview", "Backdrop color", "Color behind the desktops in the overview (niri's backdrop-color)", placeholder="#262626"),
     F("overviewBackdropBlur", "Gestures & Overview", "Overview", "", "Shows this screen's wallpaper, blurred and enlarged to fill the screen, behind the desktops. The backdrop color then tints it when it has an alpha (#RRGGBBAA). The wallpaper is blurred once, at a quarter of the screen size, and kept while the overview is open; the cost is one small texture per screen and one blur each time the overview opens", label_text="Blurred wallpaper behind the desktops (instead of the plain backdrop color)"),
     F("overviewBackdropBlurRadius", "Gestures & Overview", "Overview", "Wallpaper blur radius", "How strong the wallpaper blur is, 0 to 64 (about that many pixels at a quarter of the screen size, so 48 is a strong blur)", suffix="px", hi=64),
+    F("overviewDesktopCornerRadius", "Gestures & Overview", "Overview", "Desktop corner radius", "Rounds the corners of each desktop in the overview: its wallpaper, its shadow and the New desktop row. In pixels of the normal view, so it shrinks with the zoom like the windows' corners; 0 keeps them square", suffix="px", hi=256),
     F("overviewDropNewDesktop", "Gestures & Overview", "Overview", "", "While a window is dragged in the overview, dropping it in the gap between two desktops makes a new desktop there and moves the window into it. When the last desktop has windows, a New desktop row shows below it", label_text="Drop a window between two desktops to make a new desktop there"),
     F("overviewRenameDesktops", "Gestures & Overview", "Overview", "", "Shows each desktop's name above it in the overview. Double-click a name, or press F2 for the current desktop, to edit it: Enter keeps it, Escape cancels, an empty name gives the desktop its number back. A desktop with a name of its own stays when it is empty, like niri's named workspaces", label_text="Show desktop names, double-click one to rename the desktop"),
     F("overviewRemoveDesktops", "Gestures & Overview", "Overview", "", "Shows each desktop's name above it in the overview; hovering the name of a desktop without windows shows a button that removes it. Not offered for the empty desktop that dynamic desktops keep at the end", label_text="Hover the name of an empty desktop to remove it"),

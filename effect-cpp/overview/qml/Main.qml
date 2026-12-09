@@ -59,6 +59,31 @@ FocusScope {
         }
     }
 
+    // a piece of a desktop's shadow (niri's workspace-shadow): the shadowed desktop `box`, cut to px, py, pw, ph of it
+    component WsShadowPart: Item {
+        id: part
+        required property Item box
+        required property real px
+        required property real py
+        required property real pw
+        required property real ph
+        readonly property real k: (root.height / 1080) * root.effect.zoom
+        x: px; y: py; width: pw; height: ph
+        clip: true
+        Kirigami.ShadowedRectangle {
+            x: -part.px
+            y: -part.py
+            width: part.box.width
+            height: part.box.height
+            color: "black"
+            radius: root.deskRadius
+            shadow.size: Math.max(0, root.effect.shadowSoftness + root.effect.shadowSpread) * part.k
+            shadow.xOffset: root.effect.shadowOffsetX * part.k
+            shadow.yOffset: root.effect.shadowOffsetY * part.k
+            shadow.color: Qt.rgba(root.effect.shadowColor.r, root.effect.shadowColor.g, root.effect.shadowColor.b, root.effect.shadowColor.a * root.pc)
+        }
+    }
+
     // The window shadow of the normal view, drawn the same (kiri_decorations' shader, its size, offset and spread scaled with the
     // tile): it is there in every frame of the opening and closing, so the hand-over has nothing to pop in. Put in an item that
     // has the window's frame size; it lies under the item's other children.
@@ -166,6 +191,9 @@ FocusScope {
     readonly property real wsH: height * zm
     readonly property real gap: height * 0.1 * zm
     readonly property real x0: (width - wsW) / 2
+    // overviewDesktopCornerRadius, scaled with the zoom like the windows' corners and grown from square with the opening, so the
+    // hand-over to the real (square) screen does not pop
+    readonly property real deskRadius: Math.min(effect.desktopCornerRadius * zm * pc, Math.min(wsW, wsH) / 2)
     readonly property bool mine: lay.desktops.length > 0 && targetScreen !== null
         && Math.round(targetScreen.geometry.x) === Math.round(lay.screen.x)
         && Math.round(targetScreen.geometry.y) === Math.round(lay.screen.y)
@@ -1077,6 +1105,30 @@ FocusScope {
         }
     }
 
+    // rounded desktops: the shadow in the corners the rounding cuts off, under the wallpaper, which covers the rest of each piece
+    Repeater {
+        model: root.mine && root.effect.shadowOn && root.effect.desktopCornerRadius > 0 ? desktopModel : null
+        delegate: Item {
+            id: cornerShadow
+            required property int index
+            x: root.x0
+            y: root.wsY(index)
+            width: root.wsW
+            height: root.wsH
+            visible: y < root.height && y + height > 0
+            readonly property real r: Math.ceil(root.deskRadius)
+            component Corner: WsShadowPart {
+                box: cornerShadow
+                pw: cornerShadow.r
+                ph: cornerShadow.r
+            }
+            Corner { px: 0; py: 0 }
+            Corner { px: cornerShadow.width - cornerShadow.r; py: 0 }
+            Corner { px: 0; py: cornerShadow.height - cornerShadow.r }
+            Corner { px: cornerShadow.width - cornerShadow.r; py: cornerShadow.height - cornerShadow.r }
+        }
+    }
+
     Repeater {
         id: wsRows
         model: root.mine ? desktopModel : null
@@ -1094,6 +1146,13 @@ FocusScope {
                 id: wallpaper
                 anchors.fill: parent
                 desk: ws.desktop
+                layer.enabled: root.effect.desktopCornerRadius > 0
+                layer.smooth: true
+                layer.effect: ShaderEffect {
+                    property vector2d itemSize: Qt.vector2d(wallpaper.width, wallpaper.height)
+                    property real radius: root.deskRadius
+                    fragmentShader: "desk.frag.qsb"
+                }
             }
             // The wallpaper of this desktop blurred the way KWin's blur effect blurs what is behind a window, for the windows it
             // blurs in the normal view: each of their tiles shows its part of it. The passes are KWin's (dual Kawase at the
@@ -1173,25 +1232,8 @@ FocusScope {
             readonly property real k: (root.height / 1080) * root.effect.zoom
             readonly property real ext: Math.ceil(Math.max(0, root.effect.shadowSoftness + root.effect.shadowSpread) * k
                                                   + Math.max(Math.abs(root.effect.shadowOffsetX), Math.abs(root.effect.shadowOffsetY)) * k) + 2
-            component Part: Item {
-                id: part
-                required property real px
-                required property real py
-                required property real pw
-                required property real ph
-                x: px; y: py; width: pw; height: ph
-                clip: true
-                Kirigami.ShadowedRectangle {
-                    x: -part.px
-                    y: -part.py
-                    width: wsShadow.width
-                    height: wsShadow.height
-                    color: "black"
-                    shadow.size: Math.max(0, root.effect.shadowSoftness + root.effect.shadowSpread) * wsShadow.k
-                    shadow.xOffset: root.effect.shadowOffsetX * wsShadow.k
-                    shadow.yOffset: root.effect.shadowOffsetY * wsShadow.k
-                    shadow.color: Qt.rgba(root.effect.shadowColor.r, root.effect.shadowColor.g, root.effect.shadowColor.b, root.effect.shadowColor.a * root.pc)
-                }
+            component Part: WsShadowPart {
+                box: wsShadow
             }
             Part { px: -wsShadow.ext; py: -wsShadow.ext; pw: wsShadow.width + 2 * wsShadow.ext; ph: wsShadow.ext }
             Part { px: -wsShadow.ext; py: wsShadow.height; pw: wsShadow.width + 2 * wsShadow.ext; ph: wsShadow.ext }
@@ -1234,7 +1276,11 @@ FocusScope {
             required property real ch
 
             // the corner radius of the normal view; the tile is a plain thumbnail (no extra pass) with neither a radius nor a blur
-            readonly property real rad: round ? Math.min(root.effect.cornerRadius * root.zm, Math.min(width, height) / 2) : 0
+            readonly property real rad: Math.min(Math.max(round ? root.effect.cornerRadius * root.zm : 0, fillsDesk ? root.deskRadius : 0),
+                                                 Math.min(width, height) / 2)
+            // a window as large as its rounded desktop (fullscreen) takes the desktop's corners instead of poking out of them
+            readonly property bool fillsDesk: root.deskRadius > 0 && wsRow !== null && x <= wsRow.x + 1 && y <= wsRow.y + 1
+                && x + width >= wsRow.x + wsRow.width - 1 && y + height >= wsRow.y + wsRow.height - 1
             // the desktop's row the tile is painted over, which is its own one except while it glides to another desktop: the
             // blur behind it is that row's wallpaper, and the tile's place in it is where it is painted
             readonly property int paintDi: Math.max(0, Math.round(gdi.value / 1000))
@@ -1853,7 +1899,7 @@ FocusScope {
         y: root.wsY(root.lay.desktops.length)
         width: root.wsW
         height: root.wsH
-        radius: root.effect.cornerRadius * root.zm
+        radius: root.deskRadius > 0 ? root.deskRadius : root.effect.cornerRadius * root.zm
         color: root.dragWid !== "" && root.newDeskAt === root.lay.desktops.length ? root.hintColor : Qt.rgba(1, 1, 1, 0.05)
         border.width: 2
         border.color: Qt.rgba(1, 1, 1, 0.25)
